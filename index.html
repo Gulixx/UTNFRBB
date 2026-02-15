@@ -1,0 +1,1990 @@
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso Alumnos - SYSACAD | UTN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overscroll-behavior-y: none;
+        }
+        .marquee {
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .menu-item {
+            @apply relative bg-gray-50 border border-gray-200 rounded-lg p-5 sm:p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-lg hover:bg-blue-50 hover:border-blue-300 transform hover:-translate-y-1 cursor-pointer active:scale-95 active:bg-blue-100;
+        }
+        .menu-item i {
+            @apply mb-3 text-blue-600;
+        }
+        .content-view {
+            @apply hidden;
+        }
+        .notification-dot {
+            @apply absolute top-3 right-3 w-3 h-3 bg-red-500 rounded-full border-2 border-white;
+        }
+        #modal-overlay.hidden, #schedules-modal-overlay.hidden, #legajo-modal-overlay.hidden {
+            display: none;
+        }
+        /* Toast Notification Styles */
+        #toast-notification {
+            transition: opacity 0.5s, transform 0.5s;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.right-5{right:1.25rem}.top-5{top:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-2{margin-right:0.5rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-24{margin-top:6rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-none{max-width:none}.flex-grow{flex-grow:1}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-r-lg{border-top-right-radius:0.5rem;border-bottom-right-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-400{--tw-border-opacity:1;border-color:rgb(156 163 175 / var(--tw-border-opacity, 1))}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-green-700{--tw-border-opacity:1;border-color:rgb(21 128 61 / var(--tw-border-opacity, 1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-50\/50{background-color:rgb(249 250 251 / 0.5)}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-green-50\/50{background-color:rgb(240 253 244 / 0.5)}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232 / var(--tw-bg-opacity, 1))}.bg-opacity-50{--tw-bg-opacity:0.5}.object-contain{object-fit:contain}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:0.25rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-wider{letter-spacing:0.05em}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-300:hover{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-inset:focus{--tw-ring-inset:inset}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-red-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(239 68 68 / var(--tw-ring-opacity, 1))}.focus\:ring-offset-2:focus{--tw-ring-offset-width:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[\.98\]:active{--tw-scale-x:.98;--tw-scale-y:.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-16{height:4rem}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:gap-6{gap:1.5rem}.md\:p-8{padding:2rem}.md\:py-12{padding-top:3rem;padding-bottom:3rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}}</style></head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-2 h-20">
+                <img src="https://placehold.co/300x60/003366/FFFFFF?text=UTN+FRBB" alt="Logo UTN FRBB" class="h-12 sm:h-16" onerror="this.onerror=null;this.src='https://placehold.co/300x60/cccccc/000000?text=Logo+Not+Found';">
+                <nav class="hidden md:flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-700 transition-colors">Inicio</a>
+                    <a href="https://www.frbb.utn.edu.ar/sysacad/local/SemUniv2025.pdf" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-blue-700 transition-colors">Ingreso 2025</a>
+                    <div class="relative">
+                        <select onchange="if(this.value) window.open(this.value, '_blank')" class="bg-gray-200 text-gray-700 py-2 px-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option selected="" disabled="">Calendario Académico</option>
+                            <option value="#">2025</option>
+                            <option value="#">2024</option>
+                            <option value="#">2023</option>
+                        </select>
+                    </div>
+                    <a href="https://webmail.frbb.utn.edu.ar/mbox/" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-blue-700 transition-colors">Mail</a>
+                    <a id="header-schedules-link" href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Horarios</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                    <span class="sr-only">Abrir menú principal</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-200 rounded-md">Inicio</a>
+                <a href="https://www.frbb.utn.edu.ar/sysacad/local/SemUniv2025.pdf" target="_blank" rel="noopener noreferrer" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-200 rounded-md">Ingreso 2025</a>
+                <a href="https://webmail.frbb.utn.edu.ar/mbox/" target="_blank" rel="noopener noreferrer" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-200 rounded-md">Mail</a>
+                <a id="mobile-schedules-link" href="#" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-200 rounded-md">Horarios</a>
+                 <select onchange="if(this.value) window.open(this.value, '_blank')" class="w-full mt-2 bg-gray-200 text-gray-700 py-2 px-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option selected="" disabled="">Calendario Académico</option>
+                    <option value="#">2025</option>
+                    <option value="#">2024</option>
+                    <option value="#">2023</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    
+    <div id="marquee-container" class="bg-gray-800 text-white py-3 overflow-hidden">
+         <a href="#" id="legajo-lookup-link" class="whitespace-nowrap marquee inline-block">
+            Ingresante 2024 y 2025: Consultá tu número de LEGAJO AQUÍ
+        </a>
+    </div>
+
+    <div class="flex-grow flex items-center">
+        <main id="loginView" class="container mx-auto px-4 py-8 md:py-16 flex flex-col items-center" style="display: flex;">
+            <img src="https://www.logotypes101.com/logos/283/501E380BD95F595995F17CF495BCA882/LogoUTN_nvgsb.png" alt="Logo UTN" class="mb-8 h-24 w-auto object-contain" onerror="this.onerror=null;this.src='https://placehold.co/200x80/cccccc/000000?text=Logo+UTN+Not+Found';">
+            <div class="w-full max-w-md bg-white rounded-xl shadow-2xl p-6 md:p-8">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 text-center mb-6">Inicio de Sesión</h1>
+                <form id="loginForm" name="login">
+                    <div class="mb-4">
+                        <label for="selectFacultad" class="block text-gray-700 text-sm font-bold mb-2">Facultad:</label>
+                        <select id="selectFacultad" name="selectFacultad" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"><option value="2">Bahía Blanca</option><option value="1">Buenos Aires</option></select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="legajo" class="block text-gray-700 text-sm font-bold mb-2">Legajo:</label>
+                        <input type="text" id="legajo" name="legajo" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus=" ring-blue-500="" focus:border-blue-500="" transition-colors"="" placeholder="Tu número de legajo">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Contraseña:</label>
+                        <input type="password" id="password" name="password" maxlength="11" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="Máximo 11 caracteres">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105 active:scale-[.98]">Ingresar</button>
+                    <div id="loginMessage" class="mt-4 text-center"></div>
+                </form>
+            </div>
+            <div class="w-full max-w-md mt-8 text-center space-y-4">
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative" role="alert">
+                    <strong class="font-bold">¡Atención!</strong>
+                    <span class="block sm:inline"> El password no debe superar los 11 caracteres.</span>
+                </div>
+                <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded-lg relative" role="alert">
+                    <strong class="font-bold">Recordatorio:</strong>
+                    <span class="block sm:inline"> Es obligatorio contestar la encuesta sobre su percepción de la cátedra.</span>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-600">
+                <h2 class="text-lg font-semibold mb-2">Consultas por WhatsApp</h2>
+                <p><strong>Dto. Alumnos (8 a 15hs):</strong> 291-506-6435</p>
+                <p><strong>Dto. Alumnos (13 a 20hs):</strong> 11-5157-3102</p>
+            </div>
+        </main>
+
+        <div id="studentMenuView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Menú del Alumno</h1>
+                    <p id="welcomeMessage" class="text-gray-600 mt-1"></p>
+                </div>
+                <button id="logoutButton" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors flex items-center justify-center active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" class="lucide lucide-log-out mr-2 h-5 w-5"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>
+                    Cerrar Sesión
+                </button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="menu-item" data-target="courseRegistrationView" data-title="Inscripción a Cursado"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="edit-3" class="lucide lucide-edit-3 w-12 h-12"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg><h3 class="text-lg font-semibold text-gray-700">Inscripción a Cursado</h3><p class="text-sm text-gray-500">Anótate a las materias.</p></div>
+                <div class="menu-item" data-target="examRegistrationView" data-title="Inscripción a Examen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-plus" class="lucide lucide-calendar-plus w-12 h-12"><path d="M16 19h6"></path><path d="M16 2v4"></path><path d="M19 16v6"></path><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"></path><path d="M3 10h18"></path><path d="M8 2v4"></path></svg><h3 class="text-lg font-semibold text-gray-700">Inscripción a Examen</h3><p class="text-sm text-gray-500">Inscríbete a las mesas.</p></div>
+                <div class="menu-item" data-target="schedulesModal" data-title="Horarios"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" class="lucide lucide-calendar-days w-12 h-12"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><h3 class="text-lg font-semibold text-gray-700">Horarios</h3><p class="text-sm text-gray-500">Consulta tus horarios.</p></div>
+                <div class="menu-item" data-target="myInscriptionsView" data-title="Mis Inscripciones"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-check-2" class="lucide lucide-file-check-2 w-12 h-12"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg><h3 class="text-lg font-semibold text-gray-700">Mis Inscripciones</h3><p class="text-sm text-gray-500">Consulta tus inscripciones.</p></div>
+                <div class="menu-item" data-target="academicHistoryView" data-title="Historia Académica"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" class="lucide lucide-graduation-cap w-12 h-12"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><h3 class="text-lg font-semibold text-gray-700">Historia Académica</h3><p class="text-sm text-gray-500">Consulta tu estado y notas.</p></div>
+                <div class="menu-item" data-target="proceduresView" data-title="Trámites"><span id="tramites-notification-main" class="notification-dot hidden"></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-cog" class="lucide lucide-user-cog w-12 h-12"><path d="M10 15H6a4 4 0 0 0-4 4v2"></path><path d="m14.305 16.53.923-.382"></path><path d="m15.228 13.852-.923-.383"></path><path d="m16.852 12.228-.383-.923"></path><path d="m16.852 17.772-.383.924"></path><path d="m19.148 12.228.383-.923"></path><path d="m19.53 18.696-.382-.924"></path><path d="m20.772 13.852.924-.383"></path><path d="m20.772 16.148.924.383"></path><circle cx="18" cy="15" r="3"></circle><circle cx="9" cy="7" r="4"></circle></svg><h3 class="text-lg font-semibold text-gray-700">Trámites</h3><p class="text-sm text-gray-500">Solicita certificados y más.</p></div>
+            </div>
+        </div>
+
+        <div id="courseRegistrationView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Inscripción a Cursado 2025</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="prose max-w-none prose-sm sm:prose-base">
+                    <p class="lead">Informamos el cronograma de inscripción al cursado de asignaturas para el Ciclo Lectivo 2025. El mismo aplica para todas las carreras de la Facultad, Grado y Pregrado (Tecnicaturas). Las inscripciones se realizarán de manera virtual a través del Sysacad.</p>
+                    <p>Para el caso de los trámites especiales, es decir aquellas inscripciones que requieren análisis y que por su tipo no pueden autogestionarse por Sysacad, se habilitará en la web un link de acceso a un formulario Google que estará disponible a partir del 14/4 y hasta el 18/4 inclusive.</p>
+                    <div class="overflow-x-auto my-6">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Inscripción a cursado</th>
+                                    <th scope="col" class="px-6 py-3">Inicio</th>
+                                    <th scope="col" class="px-6 py-3">Cierre</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Alumnos en carrera</th><td class="px-6 py-4">01/04/2025</td><td class="px-6 py-4">11/04/2025</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Ingresantes</th><td class="px-6 py-4">09/04/2025</td><td class="px-6 py-4">11/04/2025</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Trámites especiales</th><td class="px-6 py-4">14/04/2025</td><td class="px-6 py-4">18/04/2025</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-6 rounded-r-lg">
+                        <h4 class="font-bold text-yellow-800">IMPORTANTE</h4>
+                        <h5 class="font-semibold mt-4">Alumnos con regularidades o finales pendientes:</h5>
+                        <p>Los alumnos que al inicio del período de inscripción aún no hayan alcanzado la regularidad de materias cursadas en el ciclo lectivo 2025 irán siendo habilitados a la inscripción a medida que regularicen su situación y pueda actualizarse su condición de regularidad en el Sysacad. De igual modo sucederá con aquellos alumnos que aprueben finales de materias correlativas en la última semana del llamado a examen de el mes de mayo.</p>
+                        <h5 class="font-semibold mt-4">Inglés y Sistemas de Representación para alumnos de las carreras de Ingeniería:</h5>
+                        <p>Según la reglamentación vigente las asignaturas Inglés I y II y Sistemas de Representación son materias homogéneas para todas las carreras de Ingeniería razón por la cual el alumno puede inscribirse a cursar en cualquiera de ellas según le convenga en su distribución horaria. Sin embargo, cabe aclarar que la aplicación práctica del contenido está orientado a cada especialidad en particular y por tal motivo se recomienda anotarse en las cátedras de la carrera en que el alumno esté inscripto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="examRegistrationView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Mesas de Exámenes Finales - 2° Llamado Agosto 2025</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="prose max-w-none prose-sm sm:prose-base">
+                    <p class="lead">Las inscripciones a exámenes finales del llamado de agosto se podrán realizar desde el <strong>lunes 14 hasta el jueves 17 de julio</strong>.</p>
+                    <div class="overflow-x-auto my-6">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Fecha del Examen</th><th scope="col" class="px-6 py-3">Inscripción Desde</th><th scope="col" class="px-6 py-3">Inscripción Hasta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">04/08/2025</th><td class="px-6 py-4">14/07/2025</td><td class="px-6 py-4">17/07/2025 a las 23:59</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">05/08/2025</th><td class="px-6 py-4">14/07/2025</td><td class="px-6 py-4">17/07/2025 a las 23:59</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">06/08/2025</th><td class="px-6 py-4">14/07/2025</td><td class="px-6 py-4">17/07/2025 a las 23:59</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">07/08/2025</th><td class="px-6 py-4">14/07/2025</td><td class="px-6 py-4">17/07/2025 a las 23:59</td></tr>
+                                <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">08/08/2025</th><td class="px-6 py-4">14/07/2025</td><td class="px-6 py-4">17/07/2025 a las 23:59</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-red-50 border-l-4 border-red-400 p-4 mt-6 rounded-r-lg">
+                        <h4 class="font-bold text-red-800">IMPORTANTE</h4>
+                        <ul class="list-disc pl-5 mt-2 space-y-2">
+                           <li>El Sistema Informático SYSACAD no admitirá más inscripciones a exámenes finales a partir del <strong>viernes 18 de Julio</strong>.</li>
+                           <li>Sugerimos descargar el comprobante de inscripción en el mismo momento de realizarse la misma para posibles requerimientos. Éstos solo serán atendidos dentro del periodo de inscripción y con la captura del inconveniente desarrollado.</li>
+                           <li class="font-semibold">La inscripción a exámenes finales del PDI se realiza de manera presencial en la sede de Combatientes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="academicHistoryViewGrill" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-gray-700 p-8 prose max-w-none prose-sm sm:prose-base relative">
+                    <h3 class="text-center font-bold uppercase tracking-wider">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 13 del mes de mayo de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Matías Santiago Grill</strong>, con documento de identidad <strong>44.322.674</strong>, ha mostrado conductas reiteradas de falta de respeto hacia docentes, compañeros y normas institucionales durante el ciclo lectivo 2025.</p>
+                    <p>No obstante, se informa que el estudiante ha aprobado sus asignaturas con el mínimo esfuerzo, cumpliendo de manera justa los requisitos académicos establecidos.</p>
+                    <p class="mt-8">Esta acta se emite con fines de registro y seguimiento institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div id="academicHistoryViewCarrera" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Maximiliano Adrian Carrera</strong>, con documento de identidad <strong>46.33</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Maximiliano ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="academicHistoryViewGuzman" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Julián Santiago Guzmán</strong>, con documento de identidad <strong>46.102.873</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Julián ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="academicHistoryViewPindave" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-blue-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-blue-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-blue-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 15 de mayo de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Fabrizio Pindave Fernández</strong>, con documento de identidad <strong>46.813.269</strong>, ha sido identificado como superdotado tras evaluaciones especializadas durante el ciclo lectivo 2estudiantil excepcional.</p>
+                    <p>Fabrizio ha demostrado habilidades excepcionales en la resolución de problemas complejos, destacándose consistentemente con las mejores calificaciones en esta área. Su capacidad analítica, creatividad y dedicación lo posicionan como un estudiante sobresaliente.</p>
+                    <p class="mt-8">Esta acta se emite para constancia institucional y reconocimiento de sus aptitudes.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="academicHistoryViewHaag" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Laureano Haag Acosta</strong>, con documento de identidad <strong>46.093.522</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Laureano ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="academicHistoryViewBrandan" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-gray-400 p-8 prose max-w-none prose-sm sm:prose-base relative bg-gray-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-gray-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 19 de julio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Juan Cruz Brandan</strong>, con documento de identidad <strong>47.638.067</strong>, ha cumplido satisfactoriamente con los requisitos académicos del ciclo lectivo 2025.</p>
+                    <p>El estudiante ha demostrado un rendimiento académico adecuado y ha mantenido una conducta acorde a las normativas de la institución.</p>
+                    <p class="mt-8">Esta acta se emite a solicitud del interesado para los fines que estime convenientes.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="academicHistoryViewNahuel" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Nahuel Benitez</strong>, con documento de identidad <strong>44.726.928</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Nahuel ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                <div id="academicHistoryViewBenja" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Benjamin Billagra</strong>, con documento de identidad <strong>47.774.723</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Benjamin ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         <div id="academicHistoryViewPuchi" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Roberto Carlos Fernandez</strong>, con documento de identidad <strong>42.195.695</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Roberto ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="academicHistoryViewLautarodiaz" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de enero de 2026</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Lautaro Ezequiel Diaz</strong>, con documento de identidad <strong>46.198.160</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Lautaro ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="academicHistoryViewMagi" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Historia Académica</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="border-2 border-green-700 p-8 prose max-w-none prose-sm sm:prose-base relative bg-green-50/50">
+                    <h3 class="text-center font-bold uppercase tracking-wider text-green-800">Acta de Certificación</h3>
+                    <p class="text-right">En la ciudad de Bahia Blanca, el dia 18 del mes de junio de 2025</p>
+                    <p class="mt-8">La institución educativa UTN FRBB certifica que el alumno <strong>Magi Valentino</strong>, con documento de identidad <strong>46.700.502</strong>, se ha destacado como un estudiante ejemplar durante el ciclo lectivo 2025.</p>
+                    <p>Valentino ha demostrado compromiso, respeto, responsabilidad y una actitud sobresaliente hacia sus docentes y compañeros. Asimismo, ha aprobado todas sus asignaturas con excelentes calificaciones, reflejando un alto nivel académico.</p>
+                    <p class="mt-8">Esta acta se emite como reconocimiento a su desempeño y para constancia institucional.</p>
+                    <div class="mt-24 flex justify-end items-center">
+                        <div class="text-center">
+                            <p class="font-serif italic text-lg border-b border-gray-600 pb-1 px-4">Ricardo Allarre</p>
+                            <p class="text-sm">Firma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="proceduresView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Trámites</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div id="procedures-menu-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                     </div>
+            </div>
+        </div>
+        
+        <div id="certificatesView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Solicitar Certificados</h2>
+                    <button class="back-to-procedures-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Certificado de Alumno Regular</h4>
+                            <p class="text-sm text-gray-500 mt-1">Constancia de que te encuentras cursando actualmente.</p>
+                        </div>
+                        <button data-certificate-name="Certificado de Alumno Regular" class="request-cert-btn bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md text-sm w-full sm:w-auto transition-colors active:scale-95">Solicitar</button>
+                    </div>
+                     <div class="bg-gray-50 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Certificado Analítico Parcial</h4>
+                            <p class="text-sm text-gray-500 mt-1">Detalle de las materias aprobadas hasta la fecha.</p>
+                        </div>
+                        <button data-certificate-name="Certificado Analítico Parcial" class="request-cert-btn bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md text-sm w-full sm:w-auto transition-colors active:scale-95">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="myInscriptionsView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Mis Inscripciones</h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div id="inscriptions-container" class="overflow-x-auto">
+                    </div>
+            </div>
+        </div>
+
+        <div id="placeholderView" class="content-view container mx-auto px-4 py-8 md:py-12 w-full hidden">
+            <div class="bg-white p-6 sm:p-8 rounded-lg shadow-lg w-full">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="placeholderTitle" class="text-2xl font-bold text-gray-800"></h2>
+                    <button class="back-to-menu-btn bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Volver</button>
+                </div>
+                <div class="text-center py-12">
+                    <i data-lucide="construct" class="w-24 h-24 text-yellow-500 mx-auto mb-6"></i>
+                    <h3 class="text-xl font-semibold text-gray-700">Página en Construcción</h3>
+                    <p class="text-gray-500 mt-2">Esta sección estará disponible próximamente.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <div id="toast-notification" class="hidden fixed top-5 right-5 bg-green-500 text-white py-3 px-5 rounded-lg shadow-lg text-sm z-50 opacity-0 transform translate-y-2">
+        <div class="flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle mr-2"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div id="modal-content" class="bg-white p-6 sm:p-8 rounded-lg shadow-2xl max-w-2xl w-full">
+            <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-600">Notificación Importante</h2>
+            <div class="prose max-w-none border-l-4 border-red-500 pl-4 text-gray-700">
+                <h3 class="font-bold">Denuncia por Violencia de Género</h3>
+                <p class="text-sm text-gray-500">Bahia Blanca, 19 de junio de 2025</p>
+                <p><strong>Señores Juzgado Competente:</strong></p>
+                <p>Yo, Martina Catrilaf, DNI 99.999.999, denuncio a Matías Santiago Grill, por violencia de género. El viernes 13, en el Club, me agredió verbalmente con insultos y amenazas, y físicamente al empujarme, causándome temor y ansiedad. Los hechos fueron presenciados por seguridad del complejo. Poseo mensajes amenazantes como prueba. Solicito investigación, medidas de protección como orden de alejamiento, y asistencia legal. Fundamento esta denuncia en ley 26.485. Notificaciones a Villa Mitre.</p>
+                <p class="text-right mt-4"><strong>Firma:</strong> Gaston Fasito</p>
+            </div>
+            <div class="text-right mt-6">
+                 <button id="close-modal-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg active:scale-95">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="schedules-modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 sm:p-8 rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                <h2 id="schedules-modal-title" class="text-2xl font-bold text-gray-800">Horarios de Cursado</h2>
+                <button id="close-schedules-modal-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Cerrar
+                </button>
+            </div>
+            <div id="schedules-modal-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="legajo-modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 sm:p-8 rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                <h2 class="text-2xl font-bold text-gray-800">Consulta tu Legajo</h2>
+                <button id="close-legajo-modal-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 active:scale-95 self-end sm:self-center">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Cerrar
+                </button>
+            </div>
+            <div class="mb-4">
+                <input type="text" id="legajo-search-input" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="Buscar por Legajo o Nombre de Alumno...">
+            </div>
+            <div id="legajo-results-container" class="overflow-x-auto"><table class="w-full text-sm text-left text-gray-500 mt-4">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Legajo</th>
+                                        <th scope="col" class="px-6 py-3">Apellido y Nombre</th>
+                                        <th scope="col" class="px-6 py-3">Carrera</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">904763</td>
+                                    <td class="px-6 py-4">Pindave Fernandez, Fabrizio</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">891135</td>
+                                    <td class="px-6 py-4">Brandan, Juan Cruz</td>
+                                    <td class="px-6 py-4">Mecánica Automovilística</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">905726</td>
+                                    <td class="px-6 py-4">Santiago Grill, Matías</td>
+                                    <td class="px-6 py-4">Tecnicatura en programacion</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">903751</td>
+                                    <td class="px-6 py-4">Adrian Carrera, Maximiliano</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">906508</td>
+                                    <td class="px-6 py-4">Haag Acosta, Laureano</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">904482</td>
+                                    <td class="px-6 py-4">Nahuel, Benitez</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                    </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">906950</td>
+                                    <td class="px-6 py-4">Fernandez, Roberto Carlos</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">965224</td>
+                                    <td class="px-6 py-4">Billagra, Benjamin</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">935141</td>
+                                    <td class="px-6 py-4">Rodriguez Gonzalez, Carmen</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">999074</td>
+                                    <td class="px-6 py-4">Delgado Hernandez, Raquel</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">906808</td>
+                                    <td class="px-6 py-4">Magi Valentino</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">826127</td>
+                                    <td class="px-6 py-4">Hernandez Iglesias, Rocio</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">855024</td>
+                                    <td class="px-6 py-4">Moreno Navarro, Jose</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">872187</td>
+                                    <td class="px-6 py-4">Rodriguez Iglesias, Isabel</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">978584</td>
+                                    <td class="px-6 py-4">Rodriguez Suarez, Jose</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">849475</td>
+                                    <td class="px-6 py-4">Romero Gil, Hector</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">861320</td>
+                                    <td class="px-6 py-4">Marin Rubio, Patricia</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">820757</td>
+                                    <td class="px-6 py-4">Nuñez Navarro, Jose</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">810300</td>
+                                    <td class="px-6 py-4">Iglesias Garcia, Luis</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">904740</td>
+                                    <td class="px-6 py-4">Vazquez Ramirez, Alba</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">958994</td>
+                                    <td class="px-6 py-4">Suarez Moreno, Alejandro</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">857252</td>
+                                    <td class="px-6 py-4">Gomez Ramirez, Daniel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">880540</td>
+                                    <td class="px-6 py-4">Perez Gil, Patricia</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">926631</td>
+                                    <td class="px-6 py-4">Dominguez Perez, Sofia</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">806848</td>
+                                    <td class="px-6 py-4">Ruiz Nuñez, Miguel</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">995666</td>
+                                    <td class="px-6 py-4">Fernandez Ruiz, Raul</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">813024</td>
+                                    <td class="px-6 py-4">Dominguez Martinez, Isabel</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">857848</td>
+                                    <td class="px-6 py-4">Gomez Serrano, Angel</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">866213</td>
+                                    <td class="px-6 py-4">Martin Jimenez, Francisco</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">808061</td>
+                                    <td class="px-6 py-4">Romero Jimenez, Cristina</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">901817</td>
+                                    <td class="px-6 py-4">Alvarez Torres, Rocio</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">877505</td>
+                                    <td class="px-6 py-4">Hernandez Diaz, Miguel</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">868993</td>
+                                    <td class="px-6 py-4">Suarez Alvarez, Carmen</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">920321</td>
+                                    <td class="px-6 py-4">Delgado Fernandez, Juan</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                  </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">901281</td>
+                                    <td class="px-6 py-4">Guzman, Julian Santiago</td>
+                                    <td class="px-6 py-4">TECNICATURA EN PROGRAMACION</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">849670</td>
+                                    <td class="px-6 py-4">Serrano Alvarez, Carlos</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">961349</td>
+                                    <td class="px-6 py-4">Gutierrez Gil, Isabel</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">934538</td>
+                                    <td class="px-6 py-4">Diaz Delgado, Daniel</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">981681</td>
+                                    <td class="px-6 py-4">Sanchez Torres, Rocio</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">826059</td>
+                                    <td class="px-6 py-4">Alvarez Ortiz, Jose</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">952000</td>
+                                    <td class="px-6 py-4">Martin Castro, Silvia</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">983016</td>
+                                    <td class="px-6 py-4">Molina Rodriguez, Miguel</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">908800</td>
+                                    <td class="px-6 py-4">Sanz Molina, David</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">978376</td>
+                                    <td class="px-6 py-4">Vazquez Ortiz, Alba</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">804503</td>
+                                    <td class="px-6 py-4">Fernandez Alvarez, Fernando</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">957045</td>
+                                    <td class="px-6 py-4">Martin Fernandez, Veronica</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">864524</td>
+                                    <td class="px-6 py-4">Alvarez Ruiz, Raquel</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">916789</td>
+                                    <td class="px-6 py-4">Hernandez Gutierrez, David</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">883296</td>
+                                    <td class="px-6 py-4">Serrano Fernandez, Maria</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">895013</td>
+                                    <td class="px-6 py-4">Sanchez Nuñez, Veronica</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">841329</td>
+                                    <td class="px-6 py-4">Castro Gonzalez, Alejandro</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">913863</td>
+                                    <td class="px-6 py-4">Romero Sanchez, Carmen</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">944295</td>
+                                    <td class="px-6 py-4">Perez Alvarez, Veronica</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">976433</td>
+                                    <td class="px-6 py-4">Vazquez Fernandez, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">817835</td>
+                                    <td class="px-6 py-4">Garcia Dominguez, Patricia</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">980514</td>
+                                    <td class="px-6 py-4">Gil Fernandez, David</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">876527</td>
+                                    <td class="px-6 py-4">Hernandez Iglesias, Sergio</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">903750</td>
+                                    <td class="px-6 py-4">Molina Navarro, Marta</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">852321</td>
+                                    <td class="px-6 py-4">Romero Jimenez, Silvia</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">973587</td>
+                                    <td class="px-6 py-4">Dominguez Molina, Jorge</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">806372</td>
+                                    <td class="px-6 py-4">Rodriguez Iglesias, Pedro</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">909998</td>
+                                    <td class="px-6 py-4">Ruiz Ortega, Isabel</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">908522</td>
+                                    <td class="px-6 py-4">Blanco Garcia, Patricia</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">805032</td>
+                                    <td class="px-6 py-4">Lopez Fernandez, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">951162</td>
+                                    <td class="px-6 py-4">Marin Blanco, Daniel</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">928275</td>
+                                    <td class="px-6 py-4">Torres Rodriguez, Marta</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">957587</td>
+                                    <td class="px-6 py-4">Martin Molina, Jose</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">974486</td>
+                                    <td class="px-6 py-4">Ortiz Romero, Laura</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">930653</td>
+                                    <td class="px-6 py-4">Jimenez Alvarez, Silvia</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">844144</td>
+                                    <td class="px-6 py-4">Rubio Ramos, Maria</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">971094</td>
+                                    <td class="px-6 py-4">Gonzalez Jimenez, Andres</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">911905</td>
+                                    <td class="px-6 py-4">Hernandez Garcia, Maria</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">853654</td>
+                                    <td class="px-6 py-4">Ramos Gutierrez, Nuria</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">917608</td>
+                                    <td class="px-6 py-4">Sanchez Morales, Silvia</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">850505</td>
+                                    <td class="px-6 py-4">Diaz Serrano, Veronica</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">866678</td>
+                                    <td class="px-6 py-4">Romero Castro, Pedro</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">841466</td>
+                                    <td class="px-6 py-4">Gonzalez Jimenez, Nuria</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">857443</td>
+                                    <td class="px-6 py-4">Dominguez Suarez, Hector</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">916279</td>
+                                    <td class="px-6 py-4">Hernandez Perez, Luis</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">848653</td>
+                                    <td class="px-6 py-4">Ramos Torres, Raul</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">867856</td>
+                                    <td class="px-6 py-4">Delgado Alonso, Andres</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">822701</td>
+                                    <td class="px-6 py-4">Ramirez Delgado, Silvia</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">918879</td>
+                                    <td class="px-6 py-4">Rodriguez Dominguez, Marta</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">913184</td>
+                                    <td class="px-6 py-4">Sanchez Gonzalez, Angel</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">872132</td>
+                                    <td class="px-6 py-4">Ramos Morales, Andres</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">889090</td>
+                                    <td class="px-6 py-4">Martin Hernandez, Carmen</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">847680</td>
+                                    <td class="px-6 py-4">Gomez Diaz, Carmen</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">806068</td>
+                                    <td class="px-6 py-4">Rodriguez Diaz, Lucia</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">817802</td>
+                                    <td class="px-6 py-4">Rodriguez Garcia, Jorge</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">920782</td>
+                                    <td class="px-6 py-4">Morales Alonso, Nuria</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">896553</td>
+                                    <td class="px-6 py-4">Ortega Torres, Silvia</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">842612</td>
+                                    <td class="px-6 py-4">Ortega Suarez, David</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">991511</td>
+                                    <td class="px-6 py-4">Serrano Rubio, Luis</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">905222</td>
+                                    <td class="px-6 py-4">Nuñez Vazquez, Cristina</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">892268</td>
+                                    <td class="px-6 py-4">Molina Gil, Alba</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">859523</td>
+                                    <td class="px-6 py-4">Gutierrez Sanz, Lucia</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">934196</td>
+                                    <td class="px-6 py-4">Torres Ortiz, Veronica</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">830100</td>
+                                    <td class="px-6 py-4">Marin Perez, Carmen</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">901449</td>
+                                    <td class="px-6 py-4">Martinez Delgado, Ana</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">965828</td>
+                                    <td class="px-6 py-4">Martinez Sanchez, Paula</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">847617</td>
+                                    <td class="px-6 py-4">Lopez Garcia, Paula</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">818579</td>
+                                    <td class="px-6 py-4">Iglesias Gomez, David</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">926687</td>
+                                    <td class="px-6 py-4">Delgado Romero, Paula</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">802446</td>
+                                    <td class="px-6 py-4">Sanchez Blanco, Hector</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">874533</td>
+                                    <td class="px-6 py-4">Torres Lopez, Lucia</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">864106</td>
+                                    <td class="px-6 py-4">Dominguez Morales, Juan</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">986031</td>
+                                    <td class="px-6 py-4">Ortega Torres, Daniel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">927971</td>
+                                    <td class="px-6 py-4">Garcia Fernandez, Isabel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">824887</td>
+                                    <td class="px-6 py-4">Alvarez Garcia, Beatriz</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">806253</td>
+                                    <td class="px-6 py-4">Iglesias Martin, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">963598</td>
+                                    <td class="px-6 py-4">Ruiz Nuñez, Marta</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">810900</td>
+                                    <td class="px-6 py-4">Perez Dominguez, Marta</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">807076</td>
+                                    <td class="px-6 py-4">Iglesias Molina, Laura</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">996318</td>
+                                    <td class="px-6 py-4">Ramos Fernandez, Sergio</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">970059</td>
+                                    <td class="px-6 py-4">Blanco Gomez, Sergio</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">902934</td>
+                                    <td class="px-6 py-4">Gomez Ramirez, Ana</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">829033</td>
+                                    <td class="px-6 py-4">Hernandez Rubio, Miguel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">993331</td>
+                                    <td class="px-6 py-4">Ruiz Diaz, David</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">892522</td>
+                                    <td class="px-6 py-4">Sanchez Sanz, Miguel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">974661</td>
+                                    <td class="px-6 py-4">Sanz Dominguez, Andres</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">801561</td>
+                                    <td class="px-6 py-4">Ortega Jimenez, Juan</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">903132</td>
+                                    <td class="px-6 py-4">Blanco Dominguez, Francisco</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">876541</td>
+                                    <td class="px-6 py-4">Vazquez Molina, Elena</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">858943</td>
+                                    <td class="px-6 py-4">Ortega Gil, Pedro</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">952330</td>
+                                    <td class="px-6 py-4">Fernandez Jimenez, David</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">907651</td>
+                                    <td class="px-6 py-4">Diaz Martinez, Jorge</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">939931</td>
+                                    <td class="px-6 py-4">Castro Garcia, Jorge</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">862415</td>
+                                    <td class="px-6 py-4">Torres Ortiz, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">813243</td>
+                                    <td class="px-6 py-4">Martin Blanco, Raquel</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">985103</td>
+                                    <td class="px-6 py-4">Fernandez Gomez, Sergio</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">866802</td>
+                                    <td class="px-6 py-4">Rubio Gomez, Raul</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">936461</td>
+                                    <td class="px-6 py-4">Vazquez Suarez, Jorge</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">857645</td>
+                                    <td class="px-6 py-4">Ramos Nuñez, Sara</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">968618</td>
+                                    <td class="px-6 py-4">Delgado Gonzalez, Javier</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">856279</td>
+                                    <td class="px-6 py-4">Torres Delgado, Laura</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">816143</td>
+                                    <td class="px-6 py-4">Torres Ramirez, Daniel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">870286</td>
+                                    <td class="px-6 py-4">Nuñez Ortega, Alejandro</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">921453</td>
+                                    <td class="px-6 py-4">Ortega Ortega, Hector</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">865638</td>
+                                    <td class="px-6 py-4">Rubio Jimenez, Javier</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">827656</td>
+                                    <td class="px-6 py-4">Ortega Romero, Juan</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">803544</td>
+                                    <td class="px-6 py-4">Iglesias Fernandez, Fernando</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">921581</td>
+                                    <td class="px-6 py-4">Jimenez Rodriguez, Manuel</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">924884</td>
+                                    <td class="px-6 py-4">Rodriguez Ramos, Marta</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">978029</td>
+                                    <td class="px-6 py-4">Martin Ruiz, Alejandro</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">892461</td>
+                                    <td class="px-6 py-4">Romero Rodriguez, Jose</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">860669</td>
+                                    <td class="px-6 py-4">Vazquez Vazquez, Cristina</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">925286</td>
+                                    <td class="px-6 py-4">Rubio Delgado, Angel</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">894204</td>
+                                    <td class="px-6 py-4">Ramirez Lopez, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">939315</td>
+                                    <td class="px-6 py-4">Serrano Nuñez, Ricardo</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">862462</td>
+                                    <td class="px-6 py-4">Martin Sanz, Hector</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">807793</td>
+                                    <td class="px-6 py-4">Alvarez Rodriguez, Daniel</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">860347</td>
+                                    <td class="px-6 py-4">Rodriguez Ruiz, Lucia</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">838322</td>
+                                    <td class="px-6 py-4">Alonso Diaz, Raquel</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">859520</td>
+                                    <td class="px-6 py-4">Ortega Nuñez, Fernando</td>
+                                    <td class="px-6 py-4">INGENIERÍA CIVIL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">922061</td>
+                                    <td class="px-6 py-4">Ramos Lopez, Maria</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">880088</td>
+                                    <td class="px-6 py-4">Lopez Moreno, Marta</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">816837</td>
+                                    <td class="px-6 py-4">Moreno Gil, Javier</td>
+                                    <td class="px-6 py-4">CIENCIAS BÁSICAS</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">872028</td>
+                                    <td class="px-6 py-4">Sanz Ortega, Maria</td>
+                                    <td class="px-6 py-4">INGENIERÍA ELECTRÓNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">959194</td>
+                                    <td class="px-6 py-4">Serrano Martinez, Raul</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">826791</td>
+                                    <td class="px-6 py-4">Martin Castro, Isabel</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">917154</td>
+                                    <td class="px-6 py-4">Morales Gil, David</td>
+                                    <td class="px-6 py-4">INGENIERÍA MECÁNICA</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">981487</td>
+                                    <td class="px-6 py-4">Alonso Diaz, Laura</td>
+                                    <td class="px-6 py-4">LIC. EN ORG. INDUSTRIAL</td>
+                                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">965417</td>
+                                    <td class="px-6 py-4">Suarez Ortiz, Javier</td>
+                                    <td class="px-6 py-4">ING. EN ENERGÍA ELÉCTRICA</td>
+                                </tr></tbody></table></div>
+        </div>
+    </div>
+    
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-4 py-6 text-center text-sm">
+            <p>UTN - Universidad Tecnológica Nacional - Facultad Regional Bahía Blanca</p>
+            <p class="mt-2">11 de Abril 461 - Tel-Fax: 0291 455 5311 - C.P. B8000LMI - Bahía Blanca - Buenos Aires - Argentina</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+            
+            // --- Simulated Database of users ---
+            let currentUser = null;
+            const users = [
+                { name: "Fabrizio Pindave Fernández", legajo: "904763", password: "200593", email: "fabriziopindave09@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Julián Santiago Guzmán", legajo: "901281", password: "311204", email: "julian.guzman1281@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Matías Santiago Grill", legajo: "905726", password: "ROSCAFLOJA", email: "matiasdrupete69@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Maximiliano Adrian Carrera", legajo: "903751", password: "2005", email: "MaxiAdrianCarr05@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Juan Cruz Brandan", legajo: "891135", password: "2006", email: "juancruzbrandan77@gmail.com", hasNotification: false, dni: "47.638.067", carrera: "Mecánica Automovilística" },
+                { name: "Laureano Acosta Haag", legajo: "906508", password: "Haag08", email: "HaagLaureano11@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Nahuel Benitez", legajo: "904482", password: "Nahuel1", email: "NahueeBenitt44@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Magi Valentino", legajo: "906808", password: "magordito", email: "ValentinoMagi011@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Roberto Carlos Fernandez", legajo: "906950", password: "Puchi", email: "RoberFernz200@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Benjamin Billagra", legajo: "908752", password: "benjs", email: "BenjaminBillagra07@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+                { name: "Lautaro Ezequiel Diaz", legajo: "901371", password: "901371", email: "LautaroEzeDiaz05@gmail.com", hasNotification: false, carrera: "Tecnicatura Universitaria en Programacion" },
+
+            ];
+            
+            // --- Data for Inscriptions ---
+            const inscriptionsData = {
+                '901281': [ // Julián Guzmán
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 9, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 10, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 8, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 9, status: 'Aprobado' }
+                ],
+                '904763': [ // Fabrizio Pindave
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 10, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 9, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 10, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 8, status: 'Aprobado' }
+                ],
+                '905726': [ // Matías Grill
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 4, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 5, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 4, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 6, status: 'Aprobado' }
+                ],
+                '891135': [ // Juan Cruz Brandan
+                    { subject: 'Termodinámica Aplicada', professor: 'Ing. Perez', grade: 8, status: 'Aprobado' },
+                    { subject: 'Sistemas de Transmisión', professor: 'Ing. Gomez', grade: 7, status: 'Aprobado' },
+                    { subject: 'Motores de Combustión Interna', professor: 'Ing. Rodriguez', grade: 9, status: 'Aprobado' },
+                    { subject: 'Electrónica del Automóvil', professor: 'Ing. Lopez', grade: 8, status: 'Aprobado' }
+                    
+                ],
+                '903751': [ // Maximiliano Adrian Carrera
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 8, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 8, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 7, status: 'Aprobado' }
+                ],
+
+                '906508': [ // Laureano Haag Acosta
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 7, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 9, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 7, status: 'Aprobado' }
+                ],
+
+                
+                '904482': [ // Nahuel Benitez
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 7, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 9, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 7, status: 'Aprobado' }
+                ],
+               
+                '906808': [ // Magi Valentino
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 8, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 7, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 7, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 8, status: 'Aprobado' }
+                ],
+               '906950': [ // Puchi
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 7, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 7, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 9, status: 'Aprobado' }
+                ],
+                '908752': [ // Benja
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 7, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 7, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 9, status: 'Aprobado' }
+                ],
+                 '901371': [ // Lauti
+                    { subject: 'Arquitectura y Sistemas Operativos', professor: 'Ramoscelli G', grade: 7, status: 'Aprobado' },
+                    { subject: 'Programación I', professor: 'Menvielle', grade: 9, status: 'Aprobado' },
+                    { subject: 'Matemática', professor: 'Senra Paula', grade: 8, status: 'Aprobado' },
+                    { subject: 'Organización Empresarial', professor: 'Andres Reale', grade: 9, status: 'Aprobado' }
+                ],
+               
+               
+               
+               
+            };
+
+            // --- Schedules Data ---
+            const schedulesData = {
+                "Mecánica Automovilística": {
+                    title: "Horarios de Cursado - Mecánica Automovilística",
+                    shifts: [
+                        {
+                            name: "Turno Tarde",
+                            period: "Agosto a Diciembre 2025 - Taller de Mecánica",
+                            headers: ["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+                            rows: [
+                                { "Hora": "18:00 - 21:00", "Lunes": "Termodinámica Aplicada<br><span class='text-xs text-gray-400'>(Ing. Perez)</span>", "Martes": "Sistemas de Transmisión<br><span class='text-xs text-gray-400'>(Ing. Gomez)</span>", "Miércoles": "Motores de Combustión Interna<br><span class='text-xs text-gray-400'>(Ing. Rodriguez)</span>", "Jueves": "Electrónica del Automóvil<br><span class='text-xs text-gray-400'>(Ing. Lopez)</span>", "Viernes": "-" }
+                            ]
+                        }
+                    ]
+                },
+                "Tecnicatura Universitaria en Programacion": {
+                    title: "Horarios de Cursado - Tecnicatura en Programación",
+                    shifts: [
+                        {
+                            name: "Turno Mañana",
+                            period: "Agosto a Diciembre 2025 - Aula 101",
+                            headers: ["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+                            rows: [
+                                { "Hora": "08:00 - 10:00", "Lunes": "Programación I<br><span class='text-xs text-gray-400'>(Menvielle)</span>", "Martes": "Matemática<br><span class='text-xs text-gray-400'>(Senra Paula)</span>", "Miércoles": "Programación I<br><span class='text-xs text-gray-400'>(Menvielle)</span>", "Jueves": "Matemática<br><span class='text-xs text-gray-400'>(Senra Paula)</span>", "Viernes": "-" },
+                                { "Hora": "10:00 - 12:00", "Lunes": "-", "Martes": "-", "Miércoles": "-", "Jueves": "-", "Viernes": "Laboratorio I<br><span class='text-xs text-gray-400'>(Ayudante Cátedra)</span>" }
+                            ]
+                        },
+                        {
+                            name: "Turno Tarde",
+                            period: "Agosto a Diciembre 2025 - Laboratorio B",
+                            headers: ["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+                            rows: [
+                                { "Hora": "16:00 - 18:00", "Lunes": "Arquitectura y Sist. Operativos<br><span class='text-xs text-gray-400'>(Ramoscelli G)</span>", "Martes": "Organización Empresarial<br><span class='text-xs text-gray-400'>(Andres Reale)</span>", "Miércoles": "Arquitectura y Sist. Operativos<br><span class='text-xs text-gray-400'>(Ramoscelli G)</span>", "Jueves": "-", "Viernes": "-" },
+                                { "Hora": "18:00 - 20:00", "Lunes": "-", "Martes": "-", "Miércoles": "-", "Jueves": "Inglés Técnico<br><span class='text-xs text-gray-400'>(Prof. Smith)</span>", "Viernes": "-" }
+                            ]
+                        }
+                    ]
+                }
+            };
+
+
+            // --- Extracted Legajo Data from consultatulegajo.pdf ---
+            let legajoData = [
+                { "legajo": "904763", "apellidoNombre": "Pindave Fernandez, Fabrizio", "carrera": "Tecnicatura en programacion" },
+                { "legajo": "901281", "apellidoNombre": "Guzman, Julian Santiago", "carrera": "Tecnicatura en programacion" },
+                { "legajo": "891135", "apellidoNombre": "Brandan, Juan Cruz", "carrera": "Mecánica Automovilística" },
+                { "legajo": "903751", "apellidoNombre": "Carrera, Maximiliano Adrian ", "carrera" : "Tecnicatura en programacion" },
+                { "legajo": "905726", "apellidoNombre": "Grill, Matías Santiago ", "carrera": "Tecnicatura en programacion" },
+                { "legajo": "906508", "apellidoNombre": "Haag, Laureano Acosta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "904482", "apellidoNombre": "Nahuel, Benitez", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "861246", "apellidoNombre": "Magi, Valentino", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "906950", "apellidoNombre": "Roberto, Carlos Fernandez", "carrera": "Tecnicatura en programacion" },
+                { "legajo": "908752", "apellidoNombre": "Benjamin, Billagra", "carrera": "Tecnicatura en Programacion" },
+                { "legajo": "901371", "apellidoNombre": "Lautaro, Ezequiel Diaz", "carrera": "Tecnicatura en programacion" },
+                { "legajo": "999074", "apellidoNombre": "Delgado Hernandez, Raquel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "945833", "apellidoNombre": "Morales Vazquez, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "826127", "apellidoNombre": "Hernandez Iglesias, Rocio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "855024", "apellidoNombre": "Moreno Navarro, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "872187", "apellidoNombre": "Rodriguez Iglesias, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "978584", "apellidoNombre": "Rodriguez Suarez, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "849475", "apellidoNombre": "Romero Gil, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "861320", "apellidoNombre": "Marin Rubio, Patricia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "820757", "apellidoNombre": "Nuñez Navarro, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "810300", "apellidoNombre": "Iglesias Garcia, Luis", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "904740", "apellidoNombre": "Vazquez Ramirez, Alba", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "958994", "apellidoNombre": "Suarez Moreno, Alejandro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "857252", "apellidoNombre": "Gomez Ramirez, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "880540", "apellidoNombre": "Perez Gil, Patricia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "926631", "apellidoNombre": "Dominguez Perez, Sofia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "806848", "apellidoNombre": "Ruiz Nuñez, Miguel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "995666", "apellidoNombre": "Fernandez Ruiz, Raul", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "813024", "apellidoNombre": "Dominguez Martinez, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "857848", "apellidoNombre": "Gomez Serrano, Angel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "866213", "apellidoNombre": "Martin Jimenez, Francisco", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "808061", "apellidoNombre": "Romero Jimenez, Cristina", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "901817", "apellidoNombre": "Alvarez Torres, Rocio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "877505", "apellidoNombre": "Hernandez Diaz, Miguel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "868993", "apellidoNombre": "Suarez Alvarez, Carmen", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "920321", "apellidoNombre": "Delgado Fernandez, Juan", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "849670", "apellidoNombre": "Serrano Alvarez, Carlos", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "961349", "apellidoNombre": "Gutierrez Gil, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "934538", "apellidoNombre": "Diaz Delgado, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "981681", "apellidoNombre": "Sanchez Torres, Rocio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "826059", "apellidoNombre": "Alvarez Ortiz, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "952000", "apellidoNombre": "Martin Castro, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "983016", "apellidoNombre": "Molina Rodriguez, Miguel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "908800", "apellidoNombre": "Sanz Molina, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "978376", "apellidoNombre": "Vazquez Ortiz, Alba", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "804503", "apellidoNombre": "Fernandez Alvarez, Fernando", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "957045", "apellidoNombre": "Martin Fernandez, Veronica", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "864524", "apellidoNombre": "Alvarez Ruiz, Raquel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "916789", "apellidoNombre": "Hernandez Gutierrez, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "883296", "apellidoNombre": "Serrano Fernandez, Maria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "895013", "apellidoNombre": "Sanchez Nuñez, Veronica", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "841329", "apellidoNombre": "Castro Gonzalez, Alejandro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "913863", "apellidoNombre": "Romero Sanchez, Carmen", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "944295", "apellidoNombre": "Perez Alvarez, Veronica", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "976433", "apellidoNombre": "Vazquez Fernandez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "817835", "apellidoNombre": "Garcia Dominguez, Patricia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "980514", "apellidoNombre": "Gil Fernandez, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "876527", "apellidoNombre": "Hernandez Iglesias, Sergio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "903750", "apellidoNombre": "Molina Navarro, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "852321", "apellidoNombre": "Romero Jimenez, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "973587", "apellidoNombre": "Dominguez Molina, Jorge", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "806372", "apellidoNombre": "Rodriguez Iglesias, Pedro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "909998", "apellidoNombre": "Ruiz Ortega, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "908522", "apellidoNombre": "Blanco Garcia, Patricia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "805032", "apellidoNombre": "Lopez Fernandez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "951162", "apellidoNombre": "Marin Blanco, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "928275", "apellidoNombre": "Torres Rodriguez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "957587", "apellidoNombre": "Martin Molina, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "974486", "apellidoNombre": "Ortiz Romero, Laura", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "930653", "apellidoNombre": "Jimenez Alvarez, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "844144", "apellidoNombre": "Rubio Ramos, Maria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "971094", "apellidoNombre": "Gonzalez Jimenez, Andres", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "911905", "apellidoNombre": "Hernandez Garcia, Maria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "853654", "apellidoNombre": "Ramos Gutierrez, Nuria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "917608", "apellidoNombre": "Sanchez Morales, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "850505", "apellidoNombre": "Diaz Serrano, Veronica", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "866678", "apellidoNombre": "Romero Castro, Pedro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "841466", "apellidoNombre": "Gonzalez Jimenez, Nuria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "857443", "apellidoNombre": "Dominguez Suarez, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "916279", "apellidoNombre": "Hernandez Perez, Luis", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "848653", "apellidoNombre": "Ramos Torres, Raul", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "867856", "apellidoNombre": "Delgado Alonso, Andres", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "822701", "apellidoNombre": "Ramirez Delgado, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "918879", "apellidoNombre": "Rodriguez Dominguez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "913184", "apellidoNombre": "Sanchez Gonzalez, Angel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "872132", "apellidoNombre": "Ramos Morales, Andres", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "889090", "apellidoNombre": "Martin Hernandez, Carmen", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "847680", "apellidoNombre": "Gomez Diaz, Carmen", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "806068", "apellidoNombre": "Rodriguez Diaz, Lucia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "817802", "apellidoNombre": "Rodriguez Garcia, Jorge", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "920782", "apellidoNombre": "Morales Alonso, Nuria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "896553", "apellidoNombre": "Ortega Torres, Silvia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "842612", "apellidoNombre": "Ortega Suarez, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "991511", "apellidoNombre": "Serrano Rubio, Luis", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "905222", "apellidoNombre": "Nuñez Vazquez, Cristina", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "892268", "apellidoNombre": "Molina Gil, Alba", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "859523", "apellidoNombre": "Gutierrez Sanz, Lucia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "934196", "apellidoNombre": "Torres Ortiz, Veronica", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "830100", "apellidoNombre": "Marin Perez, Carmen", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "901449", "apellidoNombre": "Martinez Delgado, Ana", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "965828", "apellidoNombre": "Martinez Sanchez, Paula", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "847617", "apellidoNombre": "Lopez Garcia, Paula", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "818579", "apellidoNombre": "Iglesias Gomez, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "926687", "apellidoNombre": "Delgado Romero, Paula", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "802446", "apellidoNombre": "Sanchez Blanco, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "874533", "apellidoNombre": "Torres Lopez, Lucia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "864106", "apellidoNombre": "Dominguez Morales, Juan", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "986031", "apellidoNombre": "Ortega Torres, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "927971", "apellidoNombre": "Garcia Fernandez, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "824887", "apellidoNombre": "Alvarez Garcia, Beatriz", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "806253", "apellidoNombre": "Iglesias Martin, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "963598", "apellidoNombre": "Ruiz Nuñez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "810900", "apellidoNombre": "Perez Dominguez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "807076", "apellidoNombre": "Iglesias Molina, Laura", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "996318", "apellidoNombre": "Ramos Fernandez, Sergio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "970059", "apellidoNombre": "Blanco Gomez, Sergio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "902934", "apellidoNombre": "Gomez Ramirez, Ana", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "829033", "apellidoNombre": "Hernandez Rubio, Miguel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "993331", "apellidoNombre": "Ruiz Diaz, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "892522", "apellidoNombre": "Sanchez Sanz, Miguel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "974661", "apellidoNombre": "Sanz Dominguez, Andres", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "801561", "apellidoNombre": "Ortega Jimenez, Juan", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "903132", "apellidoNombre": "Blanco Dominguez, Francisco", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "876541", "apellidoNombre": "Vazquez Molina, Elena", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "858943", "apellidoNombre": "Ortega Gil, Pedro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "952330", "apellidoNombre": "Fernandez Jimenez, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "907651", "apellidoNombre": "Diaz Martinez, Jorge", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "939931", "apellidoNombre": "Castro Garcia, Jorge", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "862415", "apellidoNombre": "Torres Ortiz, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "813243", "apellidoNombre": "Martin Blanco, Raquel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "985103", "apellidoNombre": "Fernandez Gomez, Sergio", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "866802", "apellidoNombre": "Rubio Gomez, Raul", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "936461", "apellidoNombre": "Vazquez Suarez, Jorge", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "857645", "apellidoNombre": "Ramos Nuñez, Sara", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "968618", "apellidoNombre": "Delgado Gonzalez, Javier", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "856279", "apellidoNombre": "Torres Delgado, Laura", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "816143", "apellidoNombre": "Torres Ramirez, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "870286", "apellidoNombre": "Nuñez Ortega, Alejandro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "921453", "apellidoNombre": "Ortega Ortega, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "865638", "apellidoNombre": "Rubio Jimenez, Javier", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "827656", "apellidoNombre": "Ortega Romero, Juan", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "803544", "apellidoNombre": "Iglesias Fernandez, Fernando", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "921581", "apellidoNombre": "Jimenez Rodriguez, Manuel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "924884", "apellidoNombre": "Rodriguez Ramos, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "978029", "apellidoNombre": "Martin Ruiz, Alejandro", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "892461", "apellidoNombre": "Romero Rodriguez, Jose", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "860669", "apellidoNombre": "Vazquez Vazquez, Cristina", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "925286", "apellidoNombre": "Rubio Delgado, Angel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "894204", "apellidoNombre": "Ramirez Lopez, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "939315", "apellidoNombre": "Serrano Nuñez, Ricardo", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "862462", "apellidoNombre": "Martin Sanz, Hector", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "807793", "apellidoNombre": "Alvarez Rodriguez, Daniel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "860347", "apellidoNombre": "Rodriguez Ruiz, Lucia", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "838322", "apellidoNombre": "Alonso Diaz, Raquel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "859520", "apellidoNombre": "Ortega Nuñez, Fernando", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "922061", "apellidoNombre": "Ramos Lopez, Maria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "880088", "apellidoNombre": "Lopez Moreno, Marta", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "816837", "apellidoNombre": "Moreno Gil, Javier", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "872028", "apellidoNombre": "Sanz Ortega, Maria", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "959194", "apellidoNombre": "Serrano Martinez, Raul", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "826791", "apellidoNombre": "Martin Castro, Isabel", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "917154", "apellidoNombre": "Morales Gil, David", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "981487", "apellidoNombre": "Alonso Diaz, Laura", "carrera": "Tecnicatura Universitaria en Programacion" },
+                { "legajo": "965417", "apellidoNombre": "Suarez Ortiz, Javier", "carrera": "Tecnicatura Universitaria en Programacion" }
+            ];
+
+            const newCareers = [
+                "CIENCIAS BÁSICAS",
+                "INGENIERÍA CIVIL",
+                "ING. EN ENERGÍA ELÉCTRICA",
+                "INGENIERÍA ELECTRÓNICA",
+                "INGENIERÍA MECÁNICA",
+                "LIC. EN ORG. INDUSTRIAL"
+            ];
+
+            // Update careers for the remaining profiles
+            legajoData.forEach(student => {
+                // Don't change Juan Cruz's specific career, as it was set before.
+                if (student.legajo !== "891135" && student.carrera === "Tecnicatura Universitaria en Programacion") {
+                     student.carrera = newCareers[Math.floor(Math.random() * newCareers.length)];
+                }
+            });
+
+
+            // --- View and element references ---
+            const mainViews = {
+                login: document.getElementById('loginView'),
+                studentMenu: document.getElementById('studentMenuView'),
+                courseRegistration: document.getElementById('courseRegistrationView'),
+                examRegistration: document.getElementById('examRegistrationView'),
+                academicHistoryGrill: document.getElementById('academicHistoryViewCarrera'),
+                academicHistoryGrill: document.getElementById('academicHistoryViewGrill'),
+                academicHistoryGuzman: document.getElementById('academicHistoryViewGuzman'),
+                academicHistoryPindave: document.getElementById('academicHistoryViewPindave'),
+                academicHistoryBrandan: document.getElementById('academicHistoryViewBrandan'),
+                academicHistoryLaureano: document.getElementById('academicHistoryViewHaag'),
+                academicHistoryNahuel: document.getElementById('academicHistoryViewNahuel'),
+                academicHistoryLaureano: document.getElementById('academicHistoryViewMagi'),
+                academicHistoryPuchi: document.getElementById('academicHistoryViewPuchi'),
+                academicHistoryBenja: document.getElementById('academicHistoryViewBenja'),
+                academicHistoryLautarodiaz: document.getElementById('academicHistoryViewLautarodiaz'),
+
+                procedures: document.getElementById('proceduresView'),
+                certificates: document.getElementById('certificatesView'),
+                myInscriptions: document.getElementById('myInscriptionsView'), 
+                placeholder: document.getElementById('placeholderView')
+            };
+            const placeholderTitle = document.getElementById('placeholderTitle');
+            const proceduresMenuGrid = document.getElementById('procedures-menu-grid');
+            const marqueeContainer = document.getElementById('marquee-container');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const tramitesNotification = document.getElementById('tramites-notification-main');
+            const modalOverlay = document.getElementById('modal-overlay');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const schedulesModalOverlay = document.getElementById('schedules-modal-overlay');
+            const closeSchedulesModalBtn = document.getElementById('close-schedules-modal-btn');
+            const schedulesModalTitle = document.getElementById('schedules-modal-title');
+            const schedulesModalContent = document.getElementById('schedules-modal-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const toast = {
+                element: document.getElementById('toast-notification'),
+                message: document.getElementById('toast-message'),
+            };
+            // Legajo Lookup Modal elements
+            const legajoModalOverlay = document.getElementById('legajo-modal-overlay');
+            const closeLegajoModalBtn = document.getElementById('close-legajo-modal-btn');
+            const legajoSearchInput = document.getElementById('legajo-search-input');
+            const legajoResultsContainer = document.getElementById('legajo-results-container');
+
+
+            // --- Helper function to switch views ---
+            function showView(viewToShowId) {
+                 Object.keys(mainViews).forEach(key => {
+                    const view = mainViews[key];
+                    if (key === 'login') {
+                        view.style.display = (key === viewToShowId) ? 'flex' : 'none';
+                    } else {
+                       view.classList.toggle('hidden', key !== viewToShowId);
+                    }
+                });
+            }
+            
+            // --- Toast Notification Logic ---
+            function showToast(message) {
+                toast.message.textContent = message;
+                toast.element.classList.remove('hidden', 'opacity-0', 'translate-y-2');
+                lucide.createIcons();
+                setTimeout(() => {
+                    toast.element.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.element.classList.add('hidden'), 5000);
+                }, 5000);
+            }
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuButton.addEventListener('click', () => { 
+                mobileMenu.classList.toggle('hidden'); 
+            });
+
+            // --- Faculty selector setup ---
+            const selectFacultad = document.getElementById("selectFacultad");
+            const faculties = [ { "code": "2", "name": "Bahía Blanca" }, { "code": "1", "name": "Buenos Aires" } ];
+            faculties.forEach(city => selectFacultad.add(new Option(city.name, city.code)));
+            selectFacultad.value = '2';
+
+            // --- Login Logic ---
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault(); 
+                const legajoInput = document.getElementById('legajo').value;
+                const passwordInput = document.getElementById('password').value;
+                const user = users.find(u => u.legajo === legajoInput && u.password === passwordInput);
+
+                if (user) {
+                    currentUser = user;
+                    welcomeMessage.textContent = `Bienvenido, ${user.name} (Legajo: ${user.legajo})`;
+                    marqueeContainer.classList.add('hidden');
+                    document.getElementById('loginMessage').innerHTML = '';
+                    tramitesNotification.classList.toggle('hidden', !user.hasNotification);
+                    showView('studentMenu');
+                    if (user.email) {
+                        console.log(`Simulating email to ${user.email}...`);
+                        showToast(`Notificación de inicio de sesión enviada a ${user.email}`);
+                    }
+                } else {
+                    document.getElementById('loginMessage').innerHTML = '<p class="text-red-600 font-bold">Legajo o contraseña incorrectos.</p>';
+                    if (window.navigator.vibrate) window.navigator.vibrate(200);
+                }
+            });
+
+            // --- Logout Logic ---
+            document.getElementById('logoutButton').addEventListener('click', function() {
+                currentUser = null;
+                showView('login'); 
+                marqueeContainer.classList.remove('hidden');
+                loginForm.reset();
+                selectFacultad.value = '2';
+                document.getElementById('legajo').focus();
+            });
+            
+            // --- Render Procedures Menu ---
+            function renderProceduresMenu() {
+                proceduresMenuGrid.innerHTML = '';
+                const certificatesItem = `<div class="menu-item" data-target="certificatesView"><i data-lucide="file-text" class="w-12 h-12"></i><h3 class="text-lg font-semibold text-gray-700">Certificados</h3><p class="text-sm text-gray-500">Solicita constancias y más.</p></div>`;
+                proceduresMenuGrid.innerHTML += certificatesItem;
+                if (currentUser && currentUser.legajo === '905726') {
+                    const notificationDot = `<span class="notification-dot ${currentUser.hasNotification ? '' : 'hidden'}"></span>`;
+                    const complaintItem = `<div class="menu-item" data-target="complaintModal">${notificationDot}<i data-lucide="alert-octagon" class="w-12 h-12"></i><h3 class="text-lg font-semibold text-gray-700">Notificaciones</h3><p class="text-sm text-gray-500">Ver denuncias y avisos.</p></div>`;
+                    proceduresMenuGrid.innerHTML += complaintItem;
+                }
+                lucide.createIcons();
+            }
+
+            // --- Render Inscriptions Table ---
+            function renderMyInscriptions() {
+                const container = document.getElementById('inscriptions-container');
+                if (!currentUser || !inscriptionsData[currentUser.legajo]) {
+                    container.innerHTML = '<p>No se encontraron datos de inscripción.</p>';
+                    return;
+                }
+
+                const inscriptions = inscriptionsData[currentUser.legajo];
+                let tableHTML = `<table class="w-full text-sm text-left text-gray-500"><thead class="text-xs text-gray-700 uppercase bg-gray-50"><tr><th scope="col" class="px-6 py-3">Materia</th><th scope="col" class="px-6 py-3">Profesor</th><th scope="col" class="px-6 py-3 text-center">Nota Final</th><th scope="col" class="px-6 py-3">Condición</th></tr></thead><tbody>`;
+                
+                inscriptions.forEach(inscription => {
+                    const gradeColor = inscription.grade >= 6 ? 'text-green-600' : 'text-red-600';
+                    const statusBadge = inscription.status === 'Aprobado' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+
+                    tableHTML += `<tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${inscription.subject}</th><td class="px-6 py-4">${inscription.professor}</td><td class="px-6 py-4 text-center font-bold ${gradeColor}">${inscription.grade}</td><td class="px-6 py-4"><span class="px-2 py-1 font-semibold leading-tight text-xs rounded-full ${statusBadge}">${inscription.status}</span></td></tr>`;
+                });
+
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+            }
+
+            // --- Render Legajo Data ---
+            function renderLegajoTable(data) {
+                const container = legajoResultsContainer;
+                if (data.length === 0) {
+                    container.innerHTML = '<p class="text-center text-gray-500">No se encontraron resultados.</p>';
+                    return;
+                }
+
+                let tableHTML = `<table class="w-full text-sm text-left text-gray-500 mt-4">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Legajo</th>
+                                        <th scope="col" class="px-6 py-3">Apellido y Nombre</th>
+                                        <th scope="col" class="px-6 py-3">Carrera</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                
+                data.forEach(alumno => {
+                    tableHTML += `<tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${alumno.legajo}</td>
+                                    <td class="px-6 py-4">${alumno.apellidoNombre}</td>
+                                    <td class="px-6 py-4">${alumno.carrera}</td>
+                                </tr>`;
+                });
+
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+            }
+
+            // --- Filter Legajo Data ---
+            legajoSearchInput.addEventListener('keyup', () => {
+                const searchTerm = legajoSearchInput.value.toLowerCase();
+                const filteredData = legajoData.filter(alumno => 
+                    alumno.legajo.includes(searchTerm) || 
+                    alumno.apellidoNombre.toLowerCase().includes(searchTerm)
+                );
+                renderLegajoTable(filteredData);
+            });
+            
+            // --- Navigation from Main Menu ---
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const target = item.dataset.target;
+                    const title = item.dataset.title;
+
+                    if (target === 'schedulesModal') {
+                        renderScheduleModal();
+                        schedulesModalOverlay.classList.remove('hidden');
+                        lucide.createIcons();
+                        return;
+                    }
+
+                    const targetViewId = target.replace('View', '');
+
+                    if (targetViewId === 'procedures') {
+                        renderProceduresMenu();
+                        showView('procedures');
+                        return;
+                    }
+
+                    if (targetViewId === 'myInscriptions') { 
+                        renderMyInscriptions();
+                        showView('myInscriptions');
+                        return;
+                    }
+
+                    if (targetViewId === 'academicHistory') {
+                        if (currentUser && currentUser.legajo === '905726') showView('academicHistoryGrill');
+                        else if (currentUser && currentUser.legajo === '901281') showView('academicHistoryGuzman');
+                        else if (currentUser && currentUser.legajo === '903751') showView('academicHistoryCarrera');
+                        else if (currentUser && currentUser.legajo === '905726') showView('academicHistoryGrill');
+                        else if (currentUser && currentUser.legajo === '904763') showView('academicHistoryPindave');
+                        else if (currentUser && currentUser.legajo === '891135') showView('academicHistoryBrandan');
+                        else if (currentUser && currentUser.legajo === '906508') showView('academicHistoryLaureano');
+                        else if (currentUser && currentUser.legajo === '904482') showView('academicHistoryNahuel');
+                        else if (currentUser && currentUser.legajo === '906950') showView('academicHistoryPuchi');
+                        else if (currentUser && currentUser.legajo === '908752') showView('academicHistoryBenja');
+                        else if (currentUser && currentUser.legajo === '901371') showView('academicHistoryLautarodiaz');
+                        else {
+                            placeholderTitle.textContent = title;
+                            showView('placeholder');
+                        }
+                        return;
+                    }
+                    
+                    if (mainViews[targetViewId]) {
+                         if(targetViewId === 'placeholder') placeholderTitle.textContent = title;
+                        showView(targetViewId);
+                    }
+                });
+            });
+
+            // --- Navigation within Procedures Submenu ---
+            proceduresMenuGrid.addEventListener('click', function(event) {
+                const menuItem = event.target.closest('.menu-item');
+                if (!menuItem) return;
+                const target = menuItem.dataset.target;
+                if (target === 'certificatesView') {
+                    showView('certificates');
+                } else if (target === 'complaintModal') {
+                    modalOverlay.classList.remove('hidden');
+                    if (currentUser.hasNotification) {
+                        currentUser.hasNotification = false;
+                        tramitesNotification.classList.add('hidden');
+                         const innerDot = proceduresMenuGrid.querySelector('.notification-dot');
+                         if(innerDot) innerDot.classList.add('hidden');
+                    }
+                }
+            });
+            
+            // --- Certificate Request Logic ---
+            document.getElementById('certificatesView').addEventListener('click', function(event) {
+                const button = event.target.closest('.request-cert-btn');
+                if (button) {
+                    const certName = button.dataset.certificateName;
+                    let certUrl = "";
+                    if (currentUser && currentUser.legajo === '904763') certUrl = "https://drive.google.com/file/d/1DM-AgR6klRuRdje9N7oMV5DsDRoSYSFt/view?usp=drive_link";
+                    else if (currentUser && currentUser.legajo === '901281') certUrl = "https://drive.google.com/file/d/1wLiE-ua5KIPYQvoPDVC4S6--ZgIZhuoe/view?usp=drive_link";
+                    else if (currentUser && currentUser.legajo === '905726') certUrl = "https://drive.google.com/file/d/17ddofhlzDefhCLbuyZuu-f8vMpu_5UmC/view?usp=drive_link";
+                    else if (currentUser && currentUser.legajo === '903751') certUrl = "https://drive.google.com/file/d/1Aiy9Z_KTvilBxpdKapKPiODoiRfpVgy_/view";
+                    else if (currentUser && currentUser.legajo === '908752') certUrl = "https://drive.google.com/file/d/1k93PpLMUXUW5jMIBiAVBzQNJdijj6VIr/view?usp=sharing";
+                    else if (currentUser && currentUser.legajo === '901371') certUrl = "https://drive.google.com/file/d/1AAM1C3PzX99y1OTBRittQF_0CccVjphX/view?usp=sharing";
+                    
+                    
+                    if(certUrl) {
+                         window.open(certUrl, '_blank');
+                         showToast(`Abriendo tu "${certName}" en una nueva pestaña.`);
+                    } else {
+                         showToast(`"${certName}" solicitado. Se enviará a tu correo.`);
+                    }
+                }
+            });
+
+            // --- Schedule Modal Logic ---
+            function renderScheduleModal() {
+                const career = currentUser?.carrera;
+                const scheduleInfo = schedulesData[career];
+
+                if (!scheduleInfo) {
+                    schedulesModalTitle.textContent = "Horarios no disponibles";
+                    schedulesModalContent.innerHTML = "<p>Actualmente no hay un horario de cursado definido para tu carrera.</p>";
+                    return;
+                }
+
+                schedulesModalTitle.textContent = scheduleInfo.title;
+                let contentHTML = '';
+
+                scheduleInfo.shifts.forEach(shift => {
+                    contentHTML += `
+                        <div class="mb-8">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2 border-b pb-2">${shift.name}</h3>
+                            <p class="text-sm text-gray-500 mb-4">${shift.period}</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left text-gray-500">
+                                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                        <tr>${shift.headers.map(h => `<th scope="col" class="px-6 py-3">${h}</th>`).join('')}</tr>
+                                    </thead>
+                                    <tbody>
+                                        ${shift.rows.map(row => `
+                                            <tr class="bg-white border-b">
+                                                ${shift.headers.map(header => {
+                                                    const cellContent = row[header] || '-';
+                                                    return header === 'Hora' 
+                                                        ? `<th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${cellContent}</th>`
+                                                        : `<td class="px-6 py-4">${cellContent}</td>`;
+                                                }).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>`;
+                });
+                schedulesModalContent.innerHTML = contentHTML;
+            }
+            
+            function showSchedules(e) {
+                e.preventDefault();
+                renderScheduleModal();
+                schedulesModalOverlay.classList.remove('hidden');
+                lucide.createIcons();
+            }
+
+            document.getElementById('header-schedules-link').addEventListener('click', showSchedules);
+            document.getElementById('mobile-schedules-link').addEventListener('click', showSchedules);
+            closeSchedulesModalBtn.addEventListener('click', () => schedulesModalOverlay.classList.add('hidden'));
+            schedulesModalOverlay.addEventListener('click', (event) => {
+                if (event.target === schedulesModalOverlay) schedulesModalOverlay.classList.add('hidden');
+            });
+
+
+            // --- Legajo Lookup Link and Modal Logic ---
+            document.getElementById('legajo-lookup-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                legajoModalOverlay.classList.remove('hidden');
+                legajoSearchInput.value = ''; // Clear search input on open
+                renderLegajoTable(legajoData); // Render all data initially
+                lucide.createIcons();
+            });
+            closeLegajoModalBtn.addEventListener('click', () => legajoModalOverlay.classList.add('hidden'));
+            legajoModalOverlay.addEventListener('click', (event) => {
+                if (event.target === legajoModalOverlay) legajoModalOverlay.classList.add('hidden');
+            });
+
+
+            // --- Back to Menu Button Logic ---
+            document.querySelectorAll('.back-to-menu-btn').forEach(button => {
+                button.addEventListener('click', () => showView('studentMenu'));
+            });
+            document.querySelector('.back-to-procedures-btn').addEventListener('click', () => showView('procedures'));
+            
+            // --- Modal and Notification Logic ---
+            closeModalBtn.addEventListener('click', () => modalOverlay.classList.add('hidden'));
+            modalOverlay.addEventListener('click', (event) => {
+                if (event.target === modalOverlay) modalOverlay.classList.add('hidden');
+            });
+            
+
+            // --- Initial App Setup ---
+            function initializeApp() {
+                showView('login');
+                document.getElementById('legajo').focus();
+            }
+            
+            initializeApp();
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
